@@ -1,0 +1,77 @@
+Atividade Prática - Consumo de API utilizando
+HTTP/GET
+Este documento apresenta a implementação em Java das questões propostas sobre consumo de
+APIs utilizando o protocolo HTTP/GET. O código foi desenvolvido utilizando a classe
+HttpURLConnection da biblioteca padrão do Java.
+1) Retornar a resposta em XML para um CEP específico.
+2) Consultar 5 CEPs sequenciais utilizando repetição.
+3) Realizar consulta por endereço (nome da rua).
+4) Testar uma URL inválida e exibir o retorno da API.
+5) Salvar o resultado de uma consulta em um arquivo local.
+Implementação em Java:
+import java.io.BufferedReader;
+import java.io.FileWriter;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+public class ConsumoAPI {
+ // Função auxiliar para fazer GET e retornar String
+ public static String httpGet(String urlStr) {
+ StringBuilder resultado = new StringBuilder();
+ try {
+ URL url = new URL(urlStr);
+ HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+ conn.setRequestMethod("GET");
+ int status = conn.getResponseCode();
+ if (status == 200) {
+ BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream(), "UTF-8" }
+ // Questão 1
+ public static void questao1() {
+ System.out.println("=== QUESTÃO 1 - Consulta CEP em XML ===");
+ String url = "https://viacep.com.br/ws/30140071/xml/";
+ System.out.println(httpGet(url));
+ }
+ // Questão 2
+ public static void questao2() {
+ System.out.println("=== QUESTÃO 2 - Consulta de 5 CEPs ===");
+ String[] ceps = {"30140071", "30140072", "30140073", "30140074", "30140075"};
+ for (String cep : ceps) {
+ String url = "https://viacep.com.br/ws/" + cep + "/json/";
+ System.out.println("CEP " + cep + ":");
+ System.out.println(httpGet(url));
+ }
+ }
+ // Questão 3
+ public static void questao3() {
+ System.out.println("=== QUESTÃO 3 - Consulta por endereço ===");
+ String url = "https://viacep.com.br/ws/MG/Belo Horizonte/Rua dos Aimores/json/";
+ System.out.println(httpGet(url));
+ }
+ // Questão 4
+ public static void questao4() {
+ System.out.println("=== QUESTÃO 4 - Testando URL inválida ===");
+ String url = "https://viacep.com.br/abc/";
+ System.out.println(httpGet(url));
+ }
+ // Questão 5
+ public static void questao5() {
+ System.out.println("=== QUESTÃO 5 - Salvando resultado em arquivo ===");
+ try {
+ String url = "http://www.google.com/search?q=elson+de+abreu";
+ String conteudo = httpGet(url);
+ FileWriter writer = new FileWriter("resultado_google.html");
+ writer.write(conteudo);
+ writer.close();
+ System.out.println("Resultado salvo em 'resultado_google.html'");
+ } catch (Exception e) {
+ System.out.println("Erro ao salvar arquivo: " + e.getMessage());
+ }
+ }
+ public static void main(String[] args) {
+ questao1();
+ questao2();
+ questao3();
+ questao4();
+ questao5();
+ }
+}
